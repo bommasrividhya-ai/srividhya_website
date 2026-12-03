@@ -168,13 +168,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = $('#modal'), mhead = $('#mhead'), mbody = $('#mbody');
   const imgTag = (im, id = '') => `<img ${id} src="${im.src}" onerror="this.onerror=null;this.src='${im.fb || im.src}'" alt="">`;
   const gal = (imgs, it) => imgs.length ? `
-    <div><div class="gal-main">${imgTag(imgs[0], 'id="gmain"')}
-      <div class="gal-cap"><b id="gtitle">${imgs[0].title || ''}</b><br><small id="gcap">${imgs[0].caption || ''}</small></div></div>
+    <div><div class="gal-main" style="--bgimg:url('${imgs[0].src}')">${imgTag(imgs[0], 'id="gmain"')}</div>
+      <div class="gal-cap"><b id="gtitle">${imgs[0].title || ''}</b><br><small id="gcap">${imgs[0].caption || ''}</small></div>
       <div class="thumbs">${imgs.map((im, i) => `<button class="${i ? '' : 'on'}" data-i="${i}">${imgTag(im)}</button>`).join('')}</div></div>`
     : `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${it.emoji}</div>`;
   const bindGal = (imgs) => $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
     const im = imgs[btn.dataset.i], main = $('#gmain');
     main.style.opacity = .2;
+    $('.gal-main', mbody).style.setProperty('--bgimg', `url('${im.src}')`);
     setTimeout(() => { main.onerror = () => { main.onerror = null; main.src = im.fb || im.src; }; main.src = im.src; main.style.opacity = 1; }, 160);
     $('#gtitle').textContent = im.title || ''; $('#gcap').textContent = im.caption || '';
     $$('.thumbs button', mbody).forEach(b => b.classList.toggle('on', b === btn));
