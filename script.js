@@ -7,13 +7,32 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ✏️ 1. PROJECT DATA — edit, add or remove items here.
      type: 'project' | 'hackathon'. Add photos in images: [{src, title, caption}] */
   const items = [
-    { id: 'p1', type: 'project', tag: 'Project 01', cat: 'Category', emoji: '🌸', c1: '#ff7eb6', c2: '#a78bfa',
-      title: 'Your First Project', desc: 'One or two lines about what this project is and why it matters.',
-      tagline: 'A short headline that sums up the project.',
-      objective: 'What problem were you solving, or what did you want to learn?',
-      outcomes: ['Something you built or achieved.', 'Something you learned along the way.'],
-      specs: [{ k: 'Tools', v: 'HTML, CSS, JavaScript' }, { k: 'Duration', v: '2 weeks' }],
-      images: [] /* e.g. [{src:'photo1.jpg', title:'Prototype', caption:'First working version.'}] */ },
+    { id: 'p1', type: 'project', tag: 'Project 01', cat: 'Opened electrical items', emoji: '🔌', c1: '#ff7eb6', c2: '#a78bfa',
+      title: 'Opened Electrical Items',
+      desc: 'Five everyday electrical items opened, studied and labelled. Tap to explore all five.',
+      tagline: 'Five items opened up to understand how they work inside. Tap an item to see its photos and a short explanation.',
+      images: [{ src: 'images/project_1/clampmeter-1.jpeg', fb: 'images/clampmeter-1.jpeg' }],
+      subitems: [
+        { title: 'Digital Clamp Meter', cat: 'Item 1', emoji: '🔌',
+          images: [
+            { src: 'images/project_1/clampmeter-1.jpeg', fb: 'images/clampmeter-1.jpeg', title: 'Both halves opened', caption: 'The yellow jaw half (left) and the main board half (right), with the wrist strap still attached.' },
+            { src: 'images/project_1/clampmeter-2.jpeg', fb: 'images/clampmeter-2.jpeg', title: 'Main board and jaw side', caption: 'The M266 green PCB with the buzzer, controller chip, battery clip and input sockets, next to the jaw with its spring and red wires.' },
+            { src: 'images/project_1/clampmeter-3.jpeg', fb: 'images/clampmeter-3.jpeg', title: 'Battery and screws removed', caption: 'The 9V battery and the four case screws taken out before opening the housing.' }],
+          brief: 'A clamp meter measures electric current without cutting the wire. The yellow jaw clamps around one wire and picks up the magnetic field made by the current. A small signal travels through the red wires to the main board, where the black controller chip converts it into a digital reading. The same board also measures voltage and resistance through the red and black input sockets. A 9V battery powers it, and a buzzer gives a beep for continuity testing.',
+          parts: [
+            ['Jaw and trigger', 'Opens to clamp around a wire; a spring closes it again.'],
+            ['Current sensor wires', 'Red wires with a white connector carry the sensor signal to the board.'],
+            ['Main PCB (M266)', 'Holds all the electronics of the meter.'],
+            ['Controller chip (black blob)', 'Converts the analog signal into the digital reading.'],
+            ['Buzzer', 'Gives the beep for continuity testing.'],
+            ['Input sockets', 'Red and black sockets for the test leads (the black one is common).'],
+            ['9V battery and clip', 'Powers the whole meter.'],
+            ['Hold button and display holder', 'Freezes a reading; the black box holds the LCD window.']] },
+        { title: 'Item 2', cat: 'Item 2', emoji: '🔧', soon: true },
+        { title: 'Item 3', cat: 'Item 3', emoji: '🔧', soon: true },
+        { title: 'Item 4', cat: 'Item 4', emoji: '🔧', soon: true },
+        { title: 'Item 5', cat: 'Item 5', emoji: '🔧', soon: true }
+      ] },
     { id: 'p2', type: 'project', tag: 'Project 02', cat: 'Category', emoji: '🔭', c1: '#5eead4', c2: '#a78bfa',
       title: 'Your Second Project', desc: 'Describe it briefly. Keep it simple and specific.',
       tagline: 'Another short, catchy headline.',
@@ -96,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const grid = $('#grid');
   grid.innerHTML = items.map((it, i) => `
     <article class="card tilt proj rv" data-type="${it.type}" data-id="${it.id}" style="--c1:${it.c1};--c2:${it.c2};transition-delay:${i * 80}ms">
-      <div class="thumb">${it.images[0] ? `<img src="${it.images[0].src}" alt="${it.title}">` : it.emoji}
+      <div class="thumb">${it.images[0] ? `<img src="${it.images[0].src}" onerror="this.onerror=null;this.src='${it.images[0].fb || it.images[0].src}'" alt="${it.title}">` : it.emoji}
         <span class="tag">${it.type === 'project' ? 'Project' : 'Hackathon'}</span></div>
       <div class="meta"><b>${it.tag}</b><span>${it.cat}</span></div>
       <h3>${it.title}</h3><p>${it.desc}</p>
@@ -115,27 +134,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Modal with gallery ---------- */
   const modal = $('#modal'), mhead = $('#mhead'), mbody = $('#mbody');
+  const imgTag = (im, id = '') => `<img ${id} src="${im.src}" onerror="this.onerror=null;this.src='${im.fb || im.src}'" alt="">`;
+  const gal = (imgs, it) => imgs.length ? `
+    <div><div class="gal-main">${imgTag(imgs[0], 'id="gmain"')}
+      <div class="gal-cap"><b id="gtitle">${imgs[0].title || ''}</b><br><small id="gcap">${imgs[0].caption || ''}</small></div></div>
+      <div class="thumbs">${imgs.map((im, i) => `<button class="${i ? '' : 'on'}" data-i="${i}">${imgTag(im)}</button>`).join('')}</div></div>`
+    : `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${it.emoji}</div>`;
+  const bindGal = (imgs) => $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
+    const im = imgs[btn.dataset.i], main = $('#gmain');
+    main.style.opacity = .2;
+    setTimeout(() => { main.onerror = () => { main.onerror = null; main.src = im.fb || im.src; }; main.src = im.src; main.style.opacity = 1; }, 160);
+    $('#gtitle').textContent = im.title || ''; $('#gcap').textContent = im.caption || '';
+    $$('.thumbs button', mbody).forEach(b => b.classList.toggle('on', b === btn));
+  }));
+  const top = () => { $('#sheet').scrollTop = 0; };
+
+  /* Detail view of one of the 5 sub-items */
+  const showSub = (it, i) => {
+    const s = it.subitems[i];
+    mbody.innerHTML = `
+      <button class="back" id="back">← Back to all 5 items</button>
+      <div><span class="badge">${s.cat}</span><h3 class="subtitle">${s.title}</h3></div>
+      ${s.soon ? `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${s.emoji}</div><div class="box"><h4>Coming soon</h4><p class="muted">Photos and the explanation for this item will be added here.</p></div>`
+      : `${gal(s.images, it)}
+         <div class="box"><h4>How it works</h4><p class="muted">${s.brief}</p></div>
+         <div class="box"><h4>Parts identified</h4><ul>${s.parts.map(p => `<li><b style="color:#fff">${p[0]}:</b> ${p[1]}</li>`).join('')}</ul></div>`}`;
+    if (!s.soon) bindGal(s.images);
+    $('#back').addEventListener('click', () => openItem(it.id));
+    top();
+  };
+
   const openItem = (id) => {
     const it = items.find(x => x.id === id); if (!it) return;
     mhead.innerHTML = `<span class="badge">${it.tag} · ${it.cat}</span><h2>${it.title}</h2>`;
-    const gallery = it.images.length ? `
-      <div><div class="gal-main"><img id="gmain" src="${it.images[0].src}" alt="">
-        <div class="gal-cap"><b id="gtitle">${it.images[0].title || ''}</b><br><small id="gcap">${it.images[0].caption || ''}</small></div></div>
-        <div class="thumbs">${it.images.map((im, i) => `<button class="${i ? '' : 'on'}" data-i="${i}"><img src="${im.src}" alt=""></button>`).join('')}</div></div>`
-      : `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${it.emoji}</div>`;
-    mbody.innerHTML = `
-      <p class="muted">${it.tagline}</p>${gallery}
-      <div class="box"><h4>Purpose</h4><p class="muted">${it.objective}</p></div>
-      <div class="box"><h4>Key outcomes</h4><ul>${it.outcomes.map(o => `<li>${o}</li>`).join('')}</ul></div>
-      <div class="specs">${it.specs.map(s => `<div><span>${s.k}</span><b>${s.v}</b></div>`).join('')}</div>`;
-    $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
-      const im = it.images[btn.dataset.i], main = $('#gmain');
-      main.style.opacity = .2;
-      setTimeout(() => { main.src = im.src; main.style.opacity = 1; }, 160);
-      $('#gtitle').textContent = im.title || ''; $('#gcap').textContent = im.caption || '';
-      $$('.thumbs button', mbody).forEach(b => b.classList.toggle('on', b === btn));
-    }));
-    modal.classList.add('show'); document.body.style.overflow = 'hidden';
+    if (it.subitems) {
+      mbody.innerHTML = `<p class="muted">${it.tagline}</p>
+        <div class="subgrid">${it.subitems.map((s, i) => `
+          <button class="box subcard ${s.soon ? 'soon' : ''}" data-i="${i}">
+            <span class="num">${i + 1}</span>
+            <div class="subthumb">${s.images && s.images[0] ? imgTag(s.images[0]) : s.emoji}</div>
+            <b>${s.title}</b><small>${s.soon ? 'Coming soon' : 'Tap to open ↗'}</small>
+          </button>`).join('')}</div>`;
+      $$('.subcard', mbody).forEach(c => c.addEventListener('click', () => showSub(it, +c.dataset.i)));
+    } else {
+      mbody.innerHTML = `
+        <p class="muted">${it.tagline}</p>${gal(it.images, it)}
+        <div class="box"><h4>Purpose</h4><p class="muted">${it.objective}</p></div>
+        <div class="box"><h4>Key outcomes</h4><ul>${it.outcomes.map(o => `<li>${o}</li>`).join('')}</ul></div>
+        <div class="specs">${it.specs.map(s => `<div><span>${s.k}</span><b>${s.v}</b></div>`).join('')}</div>`;
+      bindGal(it.images);
+    }
+    modal.classList.add('show'); document.body.style.overflow = 'hidden'; top();
   };
   const closeItem = () => { modal.classList.remove('show'); document.body.style.overflow = ''; };
   grid.addEventListener('click', e => { const c = e.target.closest('.proj'); if (c) openItem(c.dataset.id); });
