@@ -172,14 +172,17 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="gal-cap"><b id="gtitle">${imgs[0].title || ''}</b><br><small id="gcap">${imgs[0].caption || ''}</small></div>
       <div class="thumbs">${imgs.map((im, i) => `<button class="${i ? '' : 'on'}" data-i="${i}">${imgTag(im)}</button>`).join('')}</div></div>`
     : `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${it.emoji}</div>`;
-  const bindGal = (imgs) => $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
+  const bindGal = (imgs) => { const m = $('#gmain'); if (m) m.addEventListener('click', () => openLb(m.currentSrc || m.src)); $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
     const im = imgs[btn.dataset.i], main = $('#gmain');
     main.style.opacity = .2;
     $('.gal-main', mbody).style.setProperty('--bgimg', `url('${im.src}')`);
     setTimeout(() => { main.onerror = () => { main.onerror = null; main.src = im.fb || im.src; }; main.src = im.src; main.style.opacity = 1; }, 160);
     $('#gtitle').textContent = im.title || ''; $('#gcap').textContent = im.caption || '';
     $$('.thumbs button', mbody).forEach(b => b.classList.toggle('on', b === btn));
-  }));
+  })); };
+  const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<img alt=""><span>✕ Close</span>'; document.body.appendChild(lb);
+  const openLb = (src) => { $('img', lb).src = src; lb.classList.add('show'); };
+  lb.addEventListener('click', () => lb.classList.remove('show'));
   const top = () => { $('#sheet').scrollTop = 0; };
 
   /* Detail view of one of the 5 sub-items */
@@ -223,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
   grid.addEventListener('click', e => { const c = e.target.closest('.proj'); if (c) openItem(c.dataset.id); });
   $('#mclose').addEventListener('click', closeItem);
   modal.addEventListener('click', e => { if (e.target === modal) closeItem(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeItem(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (lb.classList.contains('show')) lb.classList.remove('show'); else closeItem(); } });
 
   /* ---------- Contact form ---------- */
   const toast = $('#toast');
