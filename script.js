@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Insulated crimp lugs', 'Blue covered connectors that hold wire ends securely and prevent shorts.'],
             ['Control PCB', 'Board with connectors, jumpers, capacitors and diodes that controls the unit.'],
             ['Stepper motor', 'Small grey motor in the white housing that appears to move the air louvre.']] },
-               { title: 'Laptop Motherboard', cat: 'Item 4', emoji: '💻',
+        { title: 'Laptop Motherboard', cat: 'Item 4', emoji: '💻',
           images: [
             { src: 'images/project_1/laptop_motherboard_labelled_v2.jpg', fb: 'images/laptop_motherboard_labelled_v2.jpg', title: 'Labelled motherboard overview', caption: 'Top view of the opened laptop motherboard with the key parts numbered and colour-coded by function.' },
             { src: 'images/project_1/laptop_1.jpeg', fb: 'images/laptop_1.jpeg', title: 'Processor (top view)', caption: 'The top of the Intel Core i5-520M processor, showing its two silicon dies and the model markings.' },
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Chipset and storage connectors', 'A support chip that manages the hard drive, USB, audio and network links.'],
             ['Power delivery and CMOS battery', 'Coils and regulators make the low voltages; the coin battery keeps the clock and settings.'],
             ['Input / output ports', 'Audio, USB, Ethernet, VGA and HDMI sockets on the edge of the board.']] },
-                { title: 'Computer Keyboard', cat: 'Item 5', emoji: '⌨️',
+        { title: 'Computer Keyboard', cat: 'Item 5', emoji: '⌨️',
           images: [
             { src: 'images/project_1/keyboard_5.jpeg', fb: 'images/keyboard_5.jpeg', title: 'Complete keyboard (before opening)', caption: 'The complete wired USB keyboard with all its keys and cable, before it was taken apart.' },
             { src: 'images/project_1/keyboard_4.jpeg', fb: 'images/keyboard_4.jpeg', title: 'Opened keyboard: membrane sheet in place', caption: 'The base case opened with the transparent membrane sheet laid over the rubber domes, and the controller board and cable at the top.' },
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Controller board', 'A small board with row and column pins that scans the tracks and sends key codes to the computer.'],
             ['Indicator LEDs', 'Three green LEDs for Num Lock, Caps Lock and Scroll Lock.'],
             ['USB cable and base case', 'The cable carries power and data; the black plastic base holds everything in place.']] }
-              ] },
+      ] },
     { id: 'p2', type: 'project', tag: 'Project 02', cat: 'Category', emoji: '🔭', c1: '#5eead4', c2: '#a78bfa',
       title: 'Your Second Project', desc: 'Describe it briefly. Keep it simple and specific.',
       tagline: 'Another short, catchy headline.',
