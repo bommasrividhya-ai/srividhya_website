@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srividhya S — Portfolio</title>
+<meta name="description" content="Portfolio of Srividhya S: projects, skills and journey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated backdrop -->
+<div class="aurora"><i></i><i></i><i></i></div>
+<canvas id="stars"></canvas>
+<div class="spot" id="spot"></div>
+<div class="bar" id="bar"></div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="logo-dot"></span>Srividhya</a>
+  <nav class="links" id="links">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-sm" href="#contact">Say hello</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow rv">✦ Welcome to my corner of the internet</p>
+      <h1 class="title">
+        <span class="w"><span style="--i:0">Hi,</span></span>
+        <span class="w"><span style="--i:1">I’m</span></span><br>
+        <span class="w"><span class="grad" style="--i:2">Srividhya&nbsp;S</span></span>
+      </h1>
+      <p class="sub rv">A curious <b id="type"></b><span class="caret"></span><br>
+        turning ideas into things that work, and look good doing it.</p>
+      <div class="cta rv">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="orbit rv" aria-hidden="true">
+      <div class="ring r1"><b>Design</b></div>
+      <div class="ring r2"><b>Code</b></div>
+      <div class="ring r3"><b>Ideas</b></div>
+      <div class="core"><span>S</span></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="track" id="track">
+    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Problem solving</span><span>Creativity</span><span>Teamwork</span><span>Git</span>
+  </div></div>
+
+  <!-- WORK -->
+  <section id="work" class="wrap sec">
+    <div class="head rv">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects <em>&amp;</em> hackathons</h2>
+      <p class="muted">Tap any card to open the full story.</p>
+    </div>
+    <div class="chips rv" id="chips">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="project">Projects</button>
+      <button class="chip" data-f="hackathon">Hackathons</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="wrap sec two">
+    <div class="rv">
+      <p class="eyebrow">About me</p>
+      <h2>A little <em>about</em> Srividhya</h2>
+      <!-- ✏️ Replace with Srividhya's own story -->
+      <p class="muted">Write a short, warm introduction here: who she is, what she studies or builds, and what she is excited about next.</p>
+      <p class="muted">Add a second paragraph about her goals, interests or what kind of opportunities she is looking for.</p>
+      <div class="note"><span class="pulse"></span><div><small>Currently</small><b>Learning, building, growing</b></div></div>
+    </div>
+    <div class="card tilt rv">
+      <h3 class="mono">Journey</h3>
+      <ol class="line">
+        <li><small>Year</small><b>Milestone one</b><p>Describe a first step, like starting college or a course.</p></li>
+        <li><small>Year</small><b>Milestone two</b><p>A project, award or skill she is proud of.</p></li>
+        <li><small>Now</small><b>What’s next</b><p>What she is working towards today.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="wrap sec">
+    <div class="head rv"><p class="eyebrow">Toolbox</p><h2>Skills <em>&amp;</em> strengths</h2></div>
+    <div class="skills">
+      <div class="skill rv" style="--lv:85%"><span>HTML &amp; CSS</span><i><u></u></i></div>
+      <div class="skill rv" style="--lv:70%"><span>JavaScript</span><i><u></u></i></div>
+      <div class="skill rv" style="--lv:65%"><span>Python</span><i><u></u></i></div>
+      <div class="skill rv" style="--lv:75%"><span>Problem solving</span><i><u></u></i></div>
+      <div class="skill rv" style="--lv:80%"><span>Creativity</span><i><u></u></i></div>
+      <div class="skill rv" style="--lv:70%"><span>Git &amp; GitHub</span><i><u></u></i></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap sec">
+    <form class="card form rv" id="form">
+      <div class="head center"><p class="eyebrow">Contact</p><h2>Let’s <em>connect</em></h2>
+        <p class="muted">Have an idea, an opportunity or just a hello? Send a note.</p></div>
+      <div class="row">
+        <label>Name<input type="text" required placeholder="Your name"></label>
+        <label>Email<input type="email" required placeholder="you@email.com"></label>
+      </div>
+      <label>Message<textarea rows="4" required placeholder="What’s on your mind?"></textarea></label>
+      <button class="btn wide" type="submit">Send message</button>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">© 2026 Srividhya S · Made with ♥</footer>
+
+<!-- Project modal -->
+<div class="modal" id="modal">
+  <div class="sheet" id="sheet">
+    <div class="sheet-top"><div id="mhead"></div><button class="x" id="mclose">✕ Close</button></div>
+    <div class="sheet-body" id="mbody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
