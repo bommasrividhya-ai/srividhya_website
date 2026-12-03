@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Controller board', 'A small board with row and column pins that scans the tracks and sends key codes to the computer.'],
             ['Indicator LEDs', 'Three green LEDs for Num Lock, Caps Lock and Scroll Lock.'],
             ['USB cable and base case', 'The cable carries power and data; the black plastic base holds everything in place.']] }
+              ] },
     { id: 'p2', type: 'project', tag: 'Project 02', cat: 'Category', emoji: '🔭', c1: '#5eead4', c2: '#a78bfa',
       title: 'Your Second Project', desc: 'Describe it briefly. Keep it simple and specific.',
       tagline: 'Another short, catchy headline.',
