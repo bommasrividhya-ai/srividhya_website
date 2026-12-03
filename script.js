@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Laptop', cat: 'Item 4', emoji: '💻',
           images: [
             { src: 'images/project_1/laptop_1.jpeg', fb: 'images/laptop_1.jpeg', title: 'Laptop internal overview', caption: 'Internal components layout including battery cell, cooling fans, and motherboard.' },
-            { src: 'images/project_1/laptop_2.jpeg', fb: 'images/laptop_2.jpeg', title: 'Motherboard layout', caption: 'Detailed close-up of the integrated circuit chips and power delivery components.' },
+            { src: 'images/project_1/laptop_2.jpeg', fb: 'images/laptop_2.jpeg', title: 'Motherboard layout', caption: 'Detailed close-up of integrated circuit chips and power delivery components.' },
             { src: 'images/project_1/laptop_3.jpeg', fb: 'images/laptop_3.jpeg', title: 'Battery pack', caption: 'Rechargeable lithium-ion battery pack supplying stable DC power.' },
             { src: 'images/project_1/laptop_4.jpeg', fb: 'images/laptop_4.jpeg', title: 'Cooling system', caption: 'Copper heat pipes and fan assembly designed to dissipate heat from the CPU and GPU.' },
             { src: 'images/project_1/laptop_5.jpeg', fb: 'images/laptop_5.jpeg', title: 'Storage & RAM slots', caption: 'Memory slots and solid-state storage module interface.' },
