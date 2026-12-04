@@ -7,10 +7,165 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ✏️ 1. PROJECT DATA — edit, add or remove items here.
      type: 'project' | 'hackathon'. Add photos in images: [{src, title, caption}] */
   const items = [
-    { id: 'p1', type: 'project', tag: 'Project 01', cat: 'Opened electrical items', emoji: '🔌', c1: '#ff7eb6', c2: '#a78bfa',
+    { id: 'p1', type: 'project', tag: 'Project 01', cat: 'Sensors', emoji: '📡', c1: '#ff7eb6', c2: '#a78bfa',
+      title: 'Sensors: Hands-on Study',
+      desc: 'Hands-on study of sensors: photos, working principle and main parts of each one. Tap to explore.',
+      tagline: 'Each card is one sensor. Tap a sensor to see its photos, how it works and its main parts.',
+      unit: 'sensors',
+      images: [{ src: 'images/project_1/ultrasonic_1.jpeg', fb: 'images/ultrasonic_1.jpeg' }],
+      subitems: [
+        { title: 'Ultrasonic Sensor (HC-SR04)', cat: 'Sensor 1', emoji: '📡',
+          images: [
+            { src: 'images/project_1/ultrasonic.JPG.jpeg', fb: 'images/ultrasonic.JPG.jpeg', title: 'Ultrasonic Sensor (HC-SR04) (photo 1)', caption: 'Photo 1 of the ultrasonic sensor used in the project.' },
+            { src: 'images/project_1/ultrasonic_1.jpeg', fb: 'images/ultrasonic_1.jpeg', title: 'Ultrasonic Sensor (HC-SR04) (photo 2)', caption: 'Photo 2 of the ultrasonic sensor used in the project.' }],
+          brief: 'The HC-SR04 ultrasonic sensor measures distance using sound that humans cannot hear. A short 10 microsecond pulse on the Trig pin makes the transmitter send out a burst of 40 kHz sound waves. When the sound hits an object and bounces back, the receiver picks up the echo, and the Echo pin stays HIGH for the whole round-trip time. The microcontroller measures that time and calculates distance = (time x speed of sound) / 2, which works from about 2 cm to 400 cm.',
+          parts: [
+            ['Transmitter (T)', 'Sends out the 40 kHz ultrasonic pulse.'],
+            ['Receiver (R)', 'Listens for the echo that bounces back from the object.'],
+            ['Trig pin', 'Receives the short start pulse from the microcontroller.'],
+            ['Echo pin', 'Outputs a pulse whose length equals the echo travel time.'],
+            ['VCC and GND pins', 'Supply 5 V power to the module.']] },
+        { title: 'Infrared Obstacle Sensor', cat: 'Sensor 2', emoji: '🔴',
+          images: [
+            { src: 'images/project_1/ir_1.jpeg', fb: 'images/ir_1.jpeg', title: 'Infrared Obstacle Sensor (photo 1)', caption: 'Photo 1 of the infrared obstacle sensor used in the project.' },
+            { src: 'images/project_1/ir2.JPG.jpeg', fb: 'images/ir2.JPG.jpeg', title: 'Infrared Obstacle Sensor (photo 2)', caption: 'Photo 2 of the infrared obstacle sensor used in the project.' }],
+          brief: 'An infrared obstacle sensor detects objects without touching them. An IR LED sends out invisible infrared light, and a photodiode next to it watches for light bouncing back. When an obstacle is in front, light reflects into the photodiode, and the onboard LM393 comparator switches the output pin from HIGH to LOW. A small potentiometer sets the sensitivity, so the detection distance can be adjusted from about 2 cm to 30 cm. Light-coloured surfaces reflect well, while black surfaces absorb the light and are harder to detect.',
+          parts: [
+            ['IR LED (emitter)', 'Sends out the invisible infrared light.'],
+            ['Photodiode (receiver)', 'Detects the infrared light that reflects back from an obstacle.'],
+            ['LM393 comparator', 'Turns the weak analog signal into a clean digital output.'],
+            ['Potentiometer', 'Adjusts the sensitivity and detection distance.'],
+            ['Indicator LEDs', 'One shows power and one lights up when an obstacle is detected.'],
+            ['Pins (VCC, GND, OUT)', 'Power supply and the digital output signal.']] },
+        { title: 'Touch Sensor (TTP223)', cat: 'Sensor 3', emoji: '👆',
+          images: [
+            { src: 'images/project_1/Touch_1.jpeg', fb: 'images/Touch_1.jpeg', title: 'Touch Sensor (TTP223) (photo 1)', caption: 'Photo 1 of the touch sensor used in the project.' },
+            { src: 'images/project_1/Touch_2.jpeg', fb: 'images/Touch_2.jpeg', title: 'Touch Sensor (TTP223) (photo 2)', caption: 'Photo 2 of the touch sensor used in the project.' }],
+          brief: 'A capacitive touch sensor replaces a push button with a touch pad. The TTP223 chip constantly monitors the tiny electrical charge (capacitance) of the metal pad. When a finger comes close, the capacitance changes, and the chip switches its output pin to HIGH. It works with a 2 V to 5.5 V supply, reacts in a fraction of a second, and has no moving parts to wear out.',
+          parts: [
+            ['Touch pad', 'The metal area that senses the change in capacitance when touched.'],
+            ['TTP223 chip', 'Detects the touch and produces a clean digital pulse.'],
+            ['Output pin', 'Goes HIGH when the pad is touched.'],
+            ['Mode jumper pads', 'On most modules these set toggle or active-low behaviour.'],
+            ['VCC and GND pins', 'Power supply for the module.']] },
+        { title: 'Infrared PIR Motion Sensor (HC-SR501)', cat: 'Sensor 4', emoji: '🚶',
+          images: [
+            { src: 'images/project_1/Infrared_sr501_1.jpeg', fb: 'images/Infrared_sr501_1.jpeg', title: 'Infrared PIR Motion Sensor (HC-SR501) (photo 1)', caption: 'Photo 1 of the infrared pir motion sensor used in the project.' },
+            { src: 'images/project_1/Infrared_sr501_2.jpeg', fb: 'images/Infrared_sr501_2.jpeg', title: 'Infrared PIR Motion Sensor (HC-SR501) (photo 2)', caption: 'Photo 2 of the infrared pir motion sensor used in the project.' }],
+          brief: 'The HC-SR501 detects motion by sensing infrared heat from people and animals. Inside it is a pyroelectric sensor behind a white dome-shaped Fresnel lens, which splits the view into zones. When a warm body moves from one zone to another, the infrared level changes and the output pin goes HIGH. Two potentiometers set the detection distance (roughly 3 to 7 m) and how long the output stays HIGH, and the sensor needs about a minute to settle after power is switched on.',
+          parts: [
+            ['Fresnel lens (white dome)', 'Focuses infrared heat from many zones onto the sensor.'],
+            ['Pyroelectric sensor', 'Produces a signal when the infrared level changes.'],
+            ['Sensitivity potentiometer', 'Sets how far the sensor can detect motion.'],
+            ['Time-delay potentiometer', 'Sets how long the output stays HIGH after motion.'],
+            ['Trigger-mode jumper', 'Chooses between single and repeat triggering.'],
+            ['Pins (VCC, OUT, GND)', 'Power supply and the digital output signal.']] },
+        { title: 'Line Tracking Module', cat: 'Sensor 5', emoji: '🛣️',
+          images: [
+            { src: 'images/project_1/Tracking_module_1.jpeg', fb: 'images/Tracking_module_1.jpeg', title: 'Line Tracking Module (photo 1)', caption: 'Photo 1 of the line tracking module used in the project.' },
+            { src: 'images/project_1/Tracking_modul_2e.jpeg', fb: 'images/Tracking_modul_2e.jpeg', title: 'Line Tracking Module (photo 2)', caption: 'Photo 2 of the line tracking module used in the project.' },
+            { src: 'images/project_1/Tracking_module_3.jpeg', fb: 'images/Tracking_module_3.jpeg', title: 'Line Tracking Module (photo 3)', caption: 'Photo 3 of the line tracking module used in the project.' }],
+          brief: 'A line tracking module tells a robot whether it is above a dark line or a light surface. It has an infrared LED and an infrared receiver side by side, facing down. A light surface reflects most of the infrared light back to the receiver, while a black line absorbs it. The onboard comparator turns this difference into a clean digital signal, and a potentiometer adjusts the threshold. Line-following robots use it to stay on their path.',
+          parts: [
+            ['IR emitter LED', 'Shines infrared light down onto the surface.'],
+            ['IR receiver', 'Measures how much light comes back from the surface.'],
+            ['LM393 comparator', 'Converts the measured light level into a digital signal.'],
+            ['Potentiometer', 'Sets the threshold between a dark line and a light surface.'],
+            ['Pins (VCC, GND, OUT)', 'Power supply and the digital output signal.']] },
+        { title: 'Speed Sensor', cat: 'Sensor 6', emoji: '⚙️',
+          images: [
+            { src: 'images/project_1/Speed_1.jpeg', fb: 'images/Speed_1.jpeg', title: 'Speed Sensor (photo 1)', caption: 'Photo 1 of the speed sensor used in the project.' },
+            { src: 'images/project_1/Speed_2.jpeg', fb: 'images/Speed_2.jpeg', title: 'Speed Sensor (photo 2)', caption: 'Photo 2 of the speed sensor used in the project.' }],
+          brief: 'The speed sensor uses a U-shaped slot with an infrared LED on one side and a light detector on the other. A slotted disc fixed to a motor shaft passes through the slot. Each time a slot lets the light through and a solid part blocks it, the output makes a pulse. The microcontroller counts the pulses per second and, knowing how many slots are on the disc, calculates the speed in RPM. An LM393 comparator on the board makes the signal clean and digital.',
+          parts: [
+            ['U-shaped optical slot', 'The gap that the slotted disc spins through.'],
+            ['IR LED and light detector', 'Sit on opposite sides of the slot and sense when the beam is blocked.'],
+            ['LM393 comparator', 'Converts the signal into clean digital pulses.'],
+            ['Output pin (D0)', 'Sends the pulses to the microcontroller for counting.'],
+            ['VCC and GND pins', 'Power supply for the module.']] },
+        { title: 'Laser Sensor Module', cat: 'Sensor 7', emoji: '🔦',
+          images: [
+            { src: 'images/project_1/Lazer_1.jpeg', fb: 'images/Lazer_1.jpeg', title: 'Laser Sensor Module (photo 1)', caption: 'Photo 1 of the laser sensor module used in the project.' },
+            { src: 'images/project_1/Lazer_2.jpeg', fb: 'images/Lazer_2.jpeg', title: 'Laser Sensor Module (photo 2)', caption: 'Photo 2 of the laser sensor module used in the project.' }],
+          brief: 'A laser sensor module produces a narrow, bright red beam of light from a small laser diode. Because the beam stays tightly focused over long distances, it is useful for tripwire alarms, object counting and alignment. When the beam is pointed at a light detector such as an LDR or photodiode, anything that crosses the beam cuts the light and the receiver output changes. A small resistor on the board limits the current so the laser diode is not damaged.',
+          parts: [
+            ['Laser diode with lens', 'Produces the narrow red beam of light.'],
+            ['Current-limiting resistor', 'Protects the laser diode from too much current.'],
+            ['Signal pin (S)', 'Switches the laser on and off from the microcontroller.'],
+            ['VCC and GND pins', 'Power supply for the module.'],
+            ['Safety note', 'Never point the laser beam at eyes.']] },
+        { title: 'Temperature Sensor', cat: 'Sensor 8', emoji: '🌡️',
+          images: [
+            { src: 'images/project_1/Temperature_1.jpeg', fb: 'images/Temperature_1.jpeg', title: 'Temperature Sensor (photo 1)', caption: 'Photo 1 of the temperature sensor used in the project.' },
+            { src: 'images/project_1/Temperature_2.jpeg', fb: 'images/Temperature_2.jpeg', title: 'Temperature Sensor (photo 2)', caption: 'Photo 2 of the temperature sensor used in the project.' }],
+          brief: 'A temperature sensor converts heat into an electrical signal. As the temperature rises, the sensing element changes its output: an analog sensor such as the LM35 raises its output voltage by about 10 mV for each degree Celsius, a thermistor changes its resistance, and digital sensors send the reading as data. The microcontroller reads this signal and converts it into degrees Celsius, so it can display the temperature or switch a fan or heater.',
+          parts: [
+            ['Sensing element', 'The part whose output changes with temperature.'],
+            ['Signal pin (OUT or DATA)', 'Sends the temperature signal to the microcontroller.'],
+            ['VCC and GND pins', 'Power supply for the sensor.']] },
+        { title: 'Vibration Sensor', cat: 'Sensor 9', emoji: '📳',
+          images: [
+            { src: 'images/project_1/Vibration_1.jpeg', fb: 'images/Vibration_1.jpeg', title: 'Vibration Sensor (photo 1)', caption: 'Photo 1 of the vibration sensor used in the project.' },
+            { src: 'images/project_1/Vibration_2.jpeg', fb: 'images/Vibration_2.jpeg', title: 'Vibration Sensor (photo 2)', caption: 'Photo 2 of the vibration sensor used in the project.' }],
+          brief: 'A vibration sensor detects shaking, knocks and movement. The SW-420 type contains a small spring and contact that briefly open or close when the module vibrates. The LM393 comparator on the board turns this into a clean digital signal, and a potentiometer sets how strong the vibration must be before the output changes. It is used in alarms, anti-theft devices and earthquake detectors.',
+          parts: [
+            ['Vibration switch (SW-420)', 'Opens and closes its contact when it is shaken.'],
+            ['LM393 comparator', 'Turns the switch signal into a clean digital output.'],
+            ['Sensitivity potentiometer', 'Sets how strong a vibration must be to trigger the output.'],
+            ['Indicator LED', 'Lights up to show power or detected vibration.'],
+            ['Pins (VCC, GND, DO)', 'Power supply and the digital output signal.']] },
+        { title: 'Voltage Sensor Module', cat: 'Sensor 10', emoji: '🔋',
+          images: [
+            { src: 'images/project_1/Voltage_1.jpeg', fb: 'images/Voltage_1.jpeg', title: 'Voltage Sensor Module (photo 1)', caption: 'Photo 1 of the voltage sensor module used in the project.' },
+            { src: 'images/project_1/Voltage_2.jpeg', fb: 'images/Voltage_2.jpeg', title: 'Voltage Sensor Module (photo 2)', caption: 'Photo 2 of the voltage sensor module used in the project.' }],
+          brief: 'The voltage sensor module lets a microcontroller measure voltages higher than its own input limit. It is built from two resistors that form a voltage divider with a 5 to 1 ratio, so an input of up to 25 V is reduced to a safe 0 to 5 V at the signal pin. The microcontroller reads this small voltage on an analog pin and multiplies it by 5 to find the real voltage. It is used to monitor batteries and power supplies.',
+          parts: [
+            ['Input terminal', 'Where the voltage to be measured is connected.'],
+            ['Voltage divider resistors', 'Reduce the input voltage to a safe level.'],
+            ['Signal pin (S)', 'Gives the reduced voltage to an analog input.'],
+            ['Power pins (+ and -)', 'Supply and ground connections to the microcontroller.']] },
+        { title: 'Angle Tilt Sensor', cat: 'Sensor 11', emoji: '📐',
+          images: [
+            { src: 'images/project_1/angle%20tilt.JPG.jpeg', fb: 'images/angle%20tilt.JPG.jpeg', title: 'Angle Tilt Sensor (photo 1)', caption: 'Photo 1 of the angle tilt sensor used in the project.' },
+            { src: 'images/project_1/angle%20tilt%20(2).JPG.jpeg', fb: 'images/angle%20tilt%20(2).JPG.jpeg', title: 'Angle Tilt Sensor (photo 2)', caption: 'Photo 2 of the angle tilt sensor used in the project.' }],
+          brief: 'An angle tilt sensor detects when something is tilted. Inside is a small metal ball that rolls freely in a cylinder. When the sensor is upright, the ball connects two contacts and the circuit is closed. When it is tilted past a certain angle, the ball rolls away and the circuit opens. The module turns this on or off state into a digital signal for the microcontroller, which is useful for balancing robots, alarms and orientation detection.',
+          parts: [
+            ['Tilt switch (ball and contacts)', 'Opens or closes the circuit depending on the angle.'],
+            ['Output pin', 'Sends the on or off signal to the microcontroller.'],
+            ['VCC and GND pins', 'Power supply for the module.']] },
+        { title: 'Linear Magnetic Hall Sensor', cat: 'Sensor 12', emoji: '🧲',
+          images: [
+            { src: 'images/project_1/magnetuc%20hallineear.JPG.jpeg', fb: 'images/magnetuc%20hallineear.JPG.jpeg', title: 'Linear Magnetic Hall Sensor (photo 1)', caption: 'Photo 1 of the linear magnetic hall sensor used in the project.' }],
+          brief: 'A linear magnetic Hall sensor measures the strength of a magnetic field. It works on the Hall effect: when a magnetic field passes through a thin, current-carrying semiconductor, a small voltage appears across it. In a linear Hall sensor this voltage changes smoothly with the field, so the analog output sits near half the supply voltage with no magnet and moves up or down as a magnet gets closer, depending on which pole faces it. It is used to measure position, speed and current.',
+          parts: [
+            ['Hall element (sensor chip)', 'Produces a voltage that follows the magnetic field strength.'],
+            ['Analog output pin', 'Gives a voltage that rises or falls with the field.'],
+            ['VCC and GND pins', 'Power supply for the sensor.']] },
+        { title: 'Soil Moisture Sensor', cat: 'Sensor 13', emoji: '🌱',
+          images: [
+            { src: 'images/project_1/soil%20moistture.JPG.jpeg', fb: 'images/soil%20moistture.JPG.jpeg', title: 'Soil Moisture Sensor (photo 1)', caption: 'Photo 1 of the soil moisture sensor used in the project.' },
+            { src: 'images/project_1/soilmoisture.JPG.jpeg', fb: 'images/soilmoisture.JPG.jpeg', title: 'Soil Moisture Sensor (photo 2)', caption: 'Photo 2 of the soil moisture sensor used in the project.' }],
+          brief: 'A soil moisture sensor measures how wet the soil is. Two exposed metal probes are pushed into the soil, and a small current flows between them. Wet soil conducts electricity better than dry soil, so the resistance between the probes falls as moisture rises. The module gives an analog output (AO) that shows the moisture level and, through an LM393 comparator and potentiometer, a digital output (DO) that switches at a set dryness. It is used for automatic plant watering systems.',
+          parts: [
+            ['Two probes', 'Pushed into the soil to measure how well it conducts.'],
+            ['LM393 comparator module', 'Converts the probe signal into analog and digital outputs.'],
+            ['Potentiometer', 'Sets the dryness level at which the digital output switches.'],
+            ['Pins (VCC, GND, AO, DO)', 'Power supply and the analog and digital outputs.']] },
+        { title: 'Sensor 14', cat: 'Sensor 14', emoji: '📡', soon: true },
+        { title: 'Sensor 15', cat: 'Sensor 15', emoji: '📡', soon: true },
+        { title: 'Sensor 16', cat: 'Sensor 16', emoji: '📡', soon: true },
+        { title: 'Sensor 17', cat: 'Sensor 17', emoji: '📡', soon: true },
+        { title: 'Sensor 18', cat: 'Sensor 18', emoji: '📡', soon: true },
+        { title: 'Sensor 19', cat: 'Sensor 19', emoji: '📡', soon: true },
+        { title: 'Sensor 20', cat: 'Sensor 20', emoji: '📡', soon: true },
+        { title: 'Sensor 21', cat: 'Sensor 21', emoji: '📡', soon: true },
+        { title: 'Sensor 22', cat: 'Sensor 22', emoji: '📡', soon: true }
+      ] },
+    { id: 'p2', type: 'project', tag: 'Project 02', cat: 'Opened electrical items', emoji: '🔌', c1: '#5eead4', c2: '#a78bfa',
       title: 'Opened Electrical Items',
       desc: 'Five everyday electrical items opened, studied and labelled. Tap to explore all five.',
       tagline: 'Five items opened up to understand how they work inside. Tap an item to see its photos and a short explanation.',
+      unit: 'items',
       images: [{ src: 'images/project_1/clampmeter-1.jpeg', fb: 'images/clampmeter-1.jpeg' }],
       subitems: [
         { title: 'Digital Clamp Meter', cat: 'Item 1', emoji: '🔌',
@@ -84,12 +239,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Keyboard Controller MCU', 'Dedicated microchip that scans rows and columns to detect electrical closures.'],
             ['Connection Interface', 'USB wiring or wireless transceiver module linking the input data to the host system.']] }
       ] },
-    { id: 'p2', type: 'project', tag: 'Project 02', cat: 'Category', emoji: '🔭', c1: '#5eead4', c2: '#a78bfa',
-      title: 'Your Second Project', desc: 'Describe it briefly. Keep it simple and specific.',
-      tagline: 'Another short, catchy headline.',
-      objective: 'Explain the goal in a sentence or two.',
-      outcomes: ['Key result or feature.', 'Skill you picked up.'],
-      specs: [{ k: 'Tools', v: 'Python' }, { k: 'Role', v: 'Solo' }], images: [] },
     { id: 'h1', type: 'hackathon', tag: 'Hackathon', cat: 'Team event', emoji: '⚡', c1: '#ffb48a', c2: '#ff7eb6',
       title: 'Hackathon Name', desc: 'What the challenge was and what your team built.',
       tagline: 'Built in a weekend, with a great team.',
@@ -204,11 +353,11 @@ document.addEventListener('DOMContentLoaded', () => {
   lb.addEventListener('click', () => lb.classList.remove('show'));
   const top = () => { $('#sheet').scrollTop = 0; };
 
-  /* Detail view of one of the 5 sub-items */
+  /* Detail view of one sub-item (sensor or opened item) */
   const showSub = (it, i) => {
     const s = it.subitems[i];
     mbody.innerHTML = `
-      <button class="back" id="back">← Back to all 5 items</button>
+      <button class="back" id="back">← Back to all ${it.subitems.length} ${it.unit || 'items'}</button>
       <div><span class="badge">${s.cat}</span><h3 class="subtitle">${s.title}</h3></div>
       ${s.soon ? `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${s.emoji}</div><div class="box"><h4>Coming soon</h4><p class="muted">Photos and the explanation for this item will be added here.</p></div>`
       : `${gal(s.images, it)}
