@@ -4,6 +4,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* 🖼️ Image fallback: if a picture is not found, try the next folder in this list.
+     Add or remove folder names here if you move your photos. */
+  const FOLDERS = ['images/project2/', 'images/project1/', 'images/project_1/', 'images/'];
+  window.imgFail = (img) => {
+    const name = img.dataset.name || (img.dataset.name = img.getAttribute('src').split('/').pop());
+    const n = +(img.dataset.n || 0);
+    if (n >= FOLDERS.length) { img.onerror = null; return; }
+    img.dataset.n = n + 1;
+    img.src = FOLDERS[n] + name;
+  };
+  /* keeps the blurred backdrop of the big gallery picture in sync with the picture that loaded */
+  window.imgLoad = (img) => {
+    const g = img.closest('.gal-main');
+    if (g) g.style.setProperty('--bgimg', `url("${img.currentSrc || img.src}")`);
+  };
+
   /* ✏️ 1. PROJECT DATA — edit, add or remove items here.
      type: 'project' | 'hackathon'. Add photos in images: [{src, title, caption}] */
   const items = [
@@ -315,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const grid = $('#grid');
   grid.innerHTML = items.map((it, i) => `
     <article class="card tilt proj rv" data-type="${it.type}" data-id="${it.id}" style="--c1:${it.c1};--c2:${it.c2};transition-delay:${i * 80}ms">
-      <div class="thumb">${it.images[0] ? `<img src="${it.images[0].src}" onerror="this.onerror=null;this.src='${it.images[0].fb || it.images[0].src}'" alt="${it.title}">` : it.emoji}
+      <div class="thumb">${it.images[0] ? `<img src="${it.images[0].src}" onerror="imgFail(this)" alt="${it.title}">` : it.emoji}
         <span class="tag">${it.type === 'project' ? 'Project' : 'Hackathon'}</span></div>
       <div class="meta"><b>${it.tag}</b><span>${it.cat}</span></div>
       <h3>${it.title}</h3><p>${it.desc}</p>
@@ -334,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Modal with gallery ---------- */
   const modal = $('#modal'), mhead = $('#mhead'), mbody = $('#mbody');
-  const imgTag = (im, id = '') => `<img ${id} src="${im.src}" onerror="this.onerror=null;this.src='${im.fb || im.src}'" alt="">`;
+  const imgTag = (im, id = '') => `<img ${id} src="${im.src}" onerror="imgFail(this)" onload="imgLoad(this)" alt="">`;
   const gal = (imgs, it) => imgs.length ? `
     <div><div class="gal-main" style="--bgimg:url('${imgs[0].src}')">${imgTag(imgs[0], 'id="gmain"')}</div>
       <div class="gal-cap"><b id="gtitle">${imgs[0].title || ''}</b><br><small id="gcap">${imgs[0].caption || ''}</small></div>
@@ -343,8 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bindGal = (imgs) => { const m = $('#gmain'); if (m) m.addEventListener('click', () => openLb(m.currentSrc || m.src)); $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
     const im = imgs[btn.dataset.i], main = $('#gmain');
     main.style.opacity = .2;
-    $('.gal-main', mbody).style.setProperty('--bgimg', `url('${im.src}')`);
-    setTimeout(() => { main.onerror = () => { main.onerror = null; main.src = im.fb || im.src; }; main.src = im.src; main.style.opacity = 1; }, 160);
+    setTimeout(() => { main.dataset.n = 0; delete main.dataset.name; main.onerror = () => imgFail(main); main.src = im.src; main.style.opacity = 1; }, 160);
     $('#gtitle').textContent = im.title || ''; $('#gcap').textContent = im.caption || '';
     $$('.thumbs button', mbody).forEach(b => b.classList.toggle('on', b === btn));
   })); };
