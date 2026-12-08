@@ -179,8 +179,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ] },
     { id: 'p2', type: 'project', tag: 'Project 02', cat: 'Opened electrical items', emoji: '🔌', c1: '#5eead4', c2: '#a78bfa',
       title: 'Opened Electrical Items',
-      desc: 'Five everyday electrical items opened, studied and labelled. Tap to explore all five.',
-      tagline: 'Five items opened up to understand how they work inside. Tap an item to see its photos and a short explanation.',
+      desc: 'Everyday electrical items opened, studied and labelled, plus clipper circuits. Tap to explore all six.',
+      tagline: 'Six items to understand how they work: five opened up inside and one circuit study. Tap an item to see its photos and a short explanation.',
       unit: 'items',
       images: [{ src: 'images/project_1/clampmeter-1.jpeg', fb: 'images/clampmeter-1.jpeg' }],
       subitems: [
@@ -253,7 +253,26 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Keycaps & Switches', 'Ergonomic tops and mechanical or dome mechanisms providing tactile feedback.'],
             ['Membrane Circuit Film', 'Flexible plastic sheets printed with conductive carbon tracks forming a matrix grid.'],
             ['Keyboard Controller MCU', 'Dedicated microchip that scans rows and columns to detect electrical closures.'],
-            ['Connection Interface', 'USB wiring or wireless transceiver module linking the input data to the host system.']] }
+            ['Connection Interface', 'USB wiring or wireless transceiver module linking the input data to the host system.']] },
+        { title: 'Clippers', cat: 'Item 6', emoji: '✂️',
+          images: [
+            { src: 'images/project2/clipper_1.jpeg', fb: 'images/clipper_1.jpeg', title: 'Clipper circuit (photo 1 of 10)', caption: 'Photo 1 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_2.jpeg', fb: 'images/clipper_2.jpeg', title: 'Clipper circuit (photo 2 of 10)', caption: 'Photo 2 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_3.jpeg', fb: 'images/clipper_3.jpeg', title: 'Clipper circuit (photo 3 of 10)', caption: 'Photo 3 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_4.jpeg', fb: 'images/clipper_4.jpeg', title: 'Clipper circuit (photo 4 of 10)', caption: 'Photo 4 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_5.jpeg', fb: 'images/clipper_5.jpeg', title: 'Clipper circuit (photo 5 of 10)', caption: 'Photo 5 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_6.jpeg', fb: 'images/clipper_6.jpeg', title: 'Clipper circuit (photo 6 of 10)', caption: 'Photo 6 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_7.jpeg', fb: 'images/clipper_7.jpeg', title: 'Clipper circuit (photo 7 of 10)', caption: 'Photo 7 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_8.jpeg', fb: 'images/clipper_8.jpeg', title: 'Clipper circuit (photo 8 of 10)', caption: 'Photo 8 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_9.jpeg', fb: 'images/clipper_9.jpeg', title: 'Clipper circuit (photo 9 of 10)', caption: 'Photo 9 of the clipper circuit built in the project.' },
+            { src: 'images/project2/clipper_10.jpeg', fb: 'images/clipper_10.jpeg', title: 'Clipper circuit (photo 10 of 10)', caption: 'Photo 10 of the clipper circuit built in the project.' }],
+          brief: 'A clipper circuit cuts off the part of an input signal that goes above or below a chosen voltage level, and lets the rest of the waveform pass through unchanged. It is built from a diode and a resistor, and often a DC bias source such as a battery or a Zener diode that sets the clipping level. A silicon diode starts to conduct at about 0.7 V, so it acts like a switch: when it conducts it holds the output at that level, and when it does not conduct the signal passes. A positive clipper removes the positive peaks, a negative clipper removes the negative peaks, a biased clipper clips at a set level, and a combinational clipper clips both peaks. Clippers are used to shape waveforms, make square-like waves, protect circuits from voltage spikes and limit noise in radio receivers.',
+          parts: [
+            ['Diode', 'Conducts above its knee voltage and cuts off the part of the signal that goes past the limit.'],
+            ['Resistor', 'Limits the current through the diode and sets the output voltage.'],
+            ['DC bias source or Zener diode', 'Sets the level at which the signal is clipped (not present in a simple unbiased clipper).'],
+            ['Input signal', 'The AC waveform, usually from a function generator, that goes into the circuit.'],
+            ['Output', 'The clipped waveform, which can be viewed on an oscilloscope.']] }
       ] },
     { id: 'h1', type: 'hackathon', tag: 'Hackathon', cat: 'Team event', emoji: '⚡', c1: '#ffb48a', c2: '#ff7eb6',
       title: 'Hackathon Name', desc: 'What the challenge was and what your team built.',
@@ -356,11 +375,12 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="gal-cap"><b id="gtitle">${imgs[0].title || ''}</b><br><small id="gcap">${imgs[0].caption || ''}</small></div>
       <div class="thumbs">${imgs.map((im, i) => `<button class="${i ? '' : 'on'}" data-i="${i}">${imgTag(im)}</button>`).join('')}</div></div>`
     : `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${it.emoji}</div>`;
-  const bindGal = (imgs) => { const m = $('#gmain'); if (m) m.addEventListener('click', () => openLb(m.currentSrc || m.src)); $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
+  const bindGal = (imgs, brief) => { const m = $('#gmain'); if (m) m.addEventListener('click', () => openLb(m.currentSrc || m.src)); $$('.thumbs button', mbody).forEach(btn => btn.addEventListener('click', () => {
     const im = imgs[btn.dataset.i], main = $('#gmain');
     main.style.opacity = .2;
     setTimeout(() => { main.dataset.n = 0; delete main.dataset.name; main.onerror = () => imgFail(main); main.src = im.src; main.style.opacity = 1; }, 160);
     $('#gtitle').textContent = im.title || ''; $('#gcap').textContent = im.caption || '';
+    const bf = $('#brief'); if (bf) bf.textContent = im.note || brief || bf.textContent;
     $$('.thumbs button', mbody).forEach(b => b.classList.toggle('on', b === btn));
   })); };
   const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<img alt=""><span>✕ Close</span>'; document.body.appendChild(lb);
@@ -376,9 +396,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <div><span class="badge">${s.cat}</span><h3 class="subtitle">${s.title}</h3></div>
       ${s.soon ? `<div class="ph" style="--c1:${it.c1};--c2:${it.c2}">${s.emoji}</div><div class="box"><h4>Coming soon</h4><p class="muted">Photos and the explanation for this item will be added here.</p></div>`
       : `${gal(s.images, it)}
-         <div class="box"><h4>How it works</h4><p class="muted">${s.brief}</p></div>
+         <div class="box"><h4>How it works</h4><p class="muted" id="brief">${s.brief}</p></div>
          <div class="box"><h4>Parts identified</h4><ul>${s.parts.map(p => `<li><b style="color:#fff">${p[0]}:</b> ${p[1]}</li>`).join('')}</ul></div>`}`;
-    if (!s.soon) bindGal(s.images);
+    if (!s.soon) bindGal(s.images, s.brief);
     $('#back').addEventListener('click', () => openItem(it.id));
     top();
   };
